@@ -1,15 +1,19 @@
 #ifndef NODE_H
 
 #define NODE_H
+#pragma once
 
 class node
 {
 public:
-    int value;
-    node *left, *right;
-    int (*op)(int, int);
     node();
     int get_value();
+
+private:
+    int value;
+    node* left;
+    node* right;
+    int (*op)(int, int);
 };
 
 class parsetree

@@ -6,7 +6,9 @@
 #include <locale>
 #include <string>
 #include <vector>
+#include <queue>
 #include "node.h"
+#include "compiler.h"
 
 using namespace std;
 
@@ -52,7 +54,10 @@ inline void trimS(string &s){
 
 int main(){
 
-    /*Declare mathematical operations*/
+    compiler c;
+    queue<string> rpn;
+
+    /*Declare mathematical operations (should  probably be their own module?)*/
     char ch1{ '+' };
     char ch2{ '-' };
     char ch3{ '*' };
@@ -83,5 +88,10 @@ int main(){
     {
         string expression = input();
         trimS(expression);
+        rpn = c.parse(expression);
+        for (; !rpn.empty(); rpn.pop()){
+            cout << rpn.front() << " ";
+    }
+    cout << "\n";
     }
 }

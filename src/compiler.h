@@ -1,6 +1,7 @@
 #ifndef COMPILER_H
 
 #define COMPILER_H
+#pragma once
 
 using namespace std;
 #include <queue>
@@ -22,7 +23,7 @@ private:
     stack<string> operand_st;
     queue<string> output;
 public:
-    queue<string> parse;
+    queue<string> parse(string &expr);
 };
 
 #endif
